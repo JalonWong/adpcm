@@ -1,3 +1,6 @@
+#![cfg_attr(not(feature = "std"), no_std)]
+
+#[derive(Default)]
 pub struct Encoder {
     prev_value: i16,
     index: i8,
@@ -7,12 +10,7 @@ pub struct Encoder {
 
 impl Encoder {
     pub fn new() -> Self {
-        Self {
-            prev_value: 0,
-            index: 0,
-            tmp_data: 0,
-            tmp_flag: 0,
-        }
+        Self::default()
     }
 
     pub fn reset(&mut self) {
@@ -73,11 +71,7 @@ impl Encoder {
             }
 
             // clamp previous value to 16 bits
-            if prev_value > i16::MAX as i32 {
-                prev_value = i16::MAX as i32;
-            } else if prev_value < i16::MIN as i32 {
-                prev_value = i16::MIN as i32;
-            }
+            prev_value = prev_value.clamp(i16::MIN as i32, i16::MAX as i32);
 
             // output value
             if self.tmp_flag != 0 {
@@ -90,19 +84,23 @@ impl Encoder {
 
             // update index values
             self.index += INDEX_TABLE[code as usize];
-            if self.index < 0 {
-                self.index = 0;
-            }
-            if self.index > 88 {
-                self.index = 88;
-            }
+            self.index = self.index.clamp(0, 88);
         }
 
         self.prev_value = prev_value as i16;
         i
     }
+
+    #[cfg(feature = "std")]
+    pub fn encode_to_vec(&mut self, input: &[i16]) -> Vec<u8> {
+        let mut output = vec![0; input.len().div_ceil(2)];
+        let len = self.encode(input, &mut output);
+        output.truncate(len);
+        output
+    }
 }
 
+#[derive(Default)]
 pub struct Decoder {
     prev_value: i16,
     index: i8,
@@ -110,10 +108,7 @@ pub struct Decoder {
 
 impl Decoder {
     pub fn new() -> Self {
-        Self {
-            prev_value: 0,
-            index: 0,
-        }
+        Self::default()
     }
 
     pub fn reset(&mut self) {
@@ -153,11 +148,7 @@ impl Decoder {
                 }
 
                 // clamp output value
-                if prev_value > i16::MAX as i32 {
-                    prev_value = i16::MAX as i32;
-                } else if prev_value < i16::MIN as i32 {
-                    prev_value = i16::MIN as i32;
-                }
+                prev_value = prev_value.clamp(i16::MIN as i32, i16::MAX as i32);
 
                 // output value
                 output[i] = prev_value as i16;
@@ -165,17 +156,20 @@ impl Decoder {
 
                 // update index value
                 self.index += INDEX_TABLE[code as usize];
-                if self.index < 0 {
-                    self.index = 0;
-                }
-                if self.index > 88 {
-                    self.index = 88;
-                }
+                self.index = self.index.clamp(0, 88);
             }
         }
 
         self.prev_value = prev_value as i16;
         i
+    }
+
+    #[cfg(feature = "std")]
+    pub fn decode_to_vec(&mut self, input: &[u8]) -> Vec<i16> {
+        let mut output = vec![0; input.len() * 2];
+        let len = self.decode(input, &mut output);
+        output.truncate(len);
+        output
     }
 }
 

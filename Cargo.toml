@@ -1,6 +1,13 @@
 [package]
-name = "adpcm"
-version = "0.1.0"
-edition = "2024"
+    edition = "2024"
+    name = "adpcm"
+    version = "0.1.0"
+
+[features]
+    default = []
+    std = []
 
 [dependencies]
+
+[dev-dependencies]
+    rand = "0.10"

@@ -5,9 +5,13 @@
 
 [features]
     default = []
+
+    cli = ["std", "dep:clap", "dep:hound"]
     std = []
 
 [dependencies]
+    clap = { version = "4.6", features = ["derive"], optional = true }
+    hound = { version = "3", optional = true }
 
 [dev-dependencies]
     rand = "0.10"

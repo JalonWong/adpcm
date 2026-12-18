@@ -14,12 +14,15 @@ impl Encoder {
         Self::default()
     }
 
+    /// Resets the encoder state to its initial values.
     pub fn reset(&mut self) {
         self.prev_value = 0;
         self.index = 0;
         self.tmp_flag = 0;
     }
 
+    /// Encodes a slice of 16-bit PCM samples into ADPCM format.
+    /// `output.len >= (input.len() + 1) / 2` is required.
     pub fn encode(&mut self, input: &[i16], output: &mut [u8]) -> usize {
         let mut prev_value = self.prev_value as i32;
         let mut i = 0;
@@ -112,11 +115,14 @@ impl Decoder {
         Self::default()
     }
 
+    /// Resets the decoder state to its initial values.
     pub fn reset(&mut self) {
         self.prev_value = 0;
         self.index = 0;
     }
 
+    /// Decodes a slice of ADPCM data into 16-bit PCM samples.
+    /// `output.len >= input.len() * 2` is required.
     pub fn decode(&mut self, input: &[u8], output: &mut [i16]) -> usize {
         let mut prev_value = self.prev_value as i32;
         let mut i = 0;

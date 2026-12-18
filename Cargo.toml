@@ -1,6 +1,6 @@
 [package]
     name = "adpcm"
-    version = "0.1.0"
+    version = "0.1.1"
 
     authors = ["Jalon Wong <jalonwong@gmail.com>"]
     categories = ["no-std"]

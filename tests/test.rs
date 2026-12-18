@@ -1,5 +1,5 @@
 use adpcm;
-use std::{fs, path::PathBuf, result};
+use std::{fs, path::PathBuf};
 
 #[test]
 fn encode_segment() {

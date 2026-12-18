@@ -1,6 +1,5 @@
-use adpcm;
 use clap::Parser;
-use hound;
+use hound::{SampleFormat, WavReader, WavSpec, WavWriter};
 use std::{
     fs::{self, File},
     io::Write,
@@ -40,13 +39,13 @@ fn decode_file(input: PathBuf, output: PathBuf) {
     let mut decoder = adpcm::Decoder::new();
     let rst = decoder.decode_to_vec(&data);
 
-    let spec = hound::WavSpec {
+    let spec = WavSpec {
         channels: 1,
-        sample_rate: sample_rate,
+        sample_rate,
         bits_per_sample: 16,
-        sample_format: hound::SampleFormat::Int,
+        sample_format: SampleFormat::Int,
     };
-    let mut writer = hound::WavWriter::create(output, spec).unwrap();
+    let mut writer = WavWriter::create(output, spec).unwrap();
     for sample in rst {
         writer.write_sample(sample).unwrap();
     }
@@ -54,7 +53,7 @@ fn decode_file(input: PathBuf, output: PathBuf) {
 }
 
 fn encode_file(input: PathBuf, output: PathBuf) {
-    let mut reader = hound::WavReader::open(input).unwrap();
+    let mut reader = WavReader::open(input).unwrap();
     let spec = reader.spec();
     assert_eq!(spec.channels, 1, "Only mono WAV files are supported.");
     assert_eq!(

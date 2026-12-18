@@ -1,7 +1,19 @@
 [package]
-    edition = "2024"
     name = "adpcm"
     version = "0.1.0"
+
+    authors = ["Jalon Wong <jalonwong@gmail.com>"]
+    categories = ["no-std"]
+    description = "ADPCM audio encoder and decoder"
+    documentation = "https://docs.rs/adpcm"
+    edition = "2024"
+    keywords = ["audio", "no-std"]
+    license = "MIT OR Apache-2.0"
+    readme = "README.md"
+    repository = "https://github.com/JalonWong/adpcm"
+
+    [package.metadata.docs.rs]
+        all-features = true
 
 [features]
     default = []

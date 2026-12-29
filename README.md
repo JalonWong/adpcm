@@ -24,3 +24,20 @@ let len = decoder.decode(&input, &mut output);
 
 output.truncate(len);
 ```
+
+### Executable
+You can also install and use it as a tool to convert files between WAV and ADPCM.
+```sh
+Options:
+  -d, --decode <DECODE>  Decode input file path
+  -e, --encode <ENCODE>  Encode input file path
+  -o, --output <OUTPUT>  Output file path
+```
+
+It accepts only 16-bit mono WAV files. The ADPCM format is as follows.
+| Bytes | Description |
+| --- | --- |
+| 4 | "ADPC" |
+| 4 | Simple Rate |
+| 4 | Length of data |
+| N | Data |

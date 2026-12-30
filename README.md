@@ -1,5 +1,8 @@
 # ADPCM Audio Codec
 
+[![CI](https://github.com/jalonwong/adpcm/workflows/CI/badge.svg)](https://github.com/jalonwong/adpcm/actions)
+[![Crates.io](https://img.shields.io/crates/v/adpcm.svg)](https://crates.io/crates/adpcm)
+
 A lightweight, `no_std`-compatible implementation of IMA ADPCM audio encoder and decoder in Rust.
 
 ## Usage
